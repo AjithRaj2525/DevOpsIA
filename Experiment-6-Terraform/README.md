@@ -85,7 +85,7 @@ code .
 
 Create a file named `main.tf` and enter the following configuration:
 
-```hcl
+
 terraform {
   required_providers {
     docker = {
@@ -96,6 +96,10 @@ terraform {
 }
 
 provider "docker" {}
+or
+provider "docker" {
+host = "pipe:////./pipe/docker_engine"
+}
 
 resource "docker_image" "nginx_image" {
   name         = "nginx:latest"
@@ -111,7 +115,7 @@ resource "docker_container" "webserver" {
     external = 8084
   }
 }
-```
+
 
 **Note:** On Windows, Docker Desktop normally exposes its Docker Engine through the configured Docker context. The empty provider block allows the Docker provider to use the default connection configuration. Do not copy the macOS Unix socket path into this Windows configuration.
 
