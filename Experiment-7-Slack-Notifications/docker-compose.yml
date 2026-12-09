@@ -1,12 +1,12 @@
 
 services:
-  slack-notifier:
+  notifier:
     build: .
     container_name: slack-notifier
-    restart: unless-stopped
-
     env_file:
       - .env
-
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    command: >
+      sh -c 'docker events --filter event=die --format "{{.Actor.Attributes.name}} stopped" | while read m; do curl -sS --fail --json "{\"text\":\"$$m\"}" "$$SLACK_WEBHOOK_URL"; echo; done'
