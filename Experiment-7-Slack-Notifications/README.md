@@ -15,3 +15,7 @@ settings:
   org_deploy_enabled: false
   socket_mode_enabled: false
   token_rotation_enabled: false
+
+  
+## .env file : 
+SLACK_WEBHOOK_URL= WebHook URL
